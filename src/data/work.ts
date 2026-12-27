@@ -57,8 +57,8 @@ export const featured: Featured[] = [
   }),
   card('earthgym', {
     name: 'Earthgym',
-    outcome: 'Weather and climate tasks for training and testing AI models, scored by code. The forecast, cyclone and heat graders reproduce published results before they score anything.',
-    metric: figure('earthgym', 'ClimaQA Gold test questions', 'validated ClimaQA test questions that also appear, word for word, in the set its paper fine-tunes on'),
+    outcome: 'Weather and climate tasks for training and testing AI models, scored by code. The code behind the forecast, cyclone and heat tasks reproduces published results.',
+    metric: figure('earthgym', 'ClimaQA Gold test questions', 'ClimaQA test questions that also appear, word for word, in the set its paper fine-tunes on'),
     tags: ['Inspect AI', 'verifiers', 'ERA5'],
   }),
 ];

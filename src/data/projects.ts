@@ -162,7 +162,7 @@ export const climateRiskAgent: Project = {
 
 // README at 2ed5f18, main, and the reports it links (checked 2026-11-18): four environments with 648, 300,
 // 300 and 350 items; the forecast grader reproduces WeatherBench 2's IFS HRES MSLP 72 h RMSE to within
-// 3.2e-8 Pa (reports/era5/2026-10-30-wb2-reproduction.md); 43 validated Gold test questions appear word for
+// 3.2e-8 Pa (reports/era5/2026-10-30-wb2-reproduction.md); 43 Gold test questions appear word for
 // word in Silver (reports/climaqa/SUMMARY.md, leak.gold_in_silver: 9 cloze, 17 ffq, 17 mcq). GRPO,
 // reports/grpo/2026-11-13-resample.md: held-out 0.750 before, 0.774 after, two-sided sign test p 0.541.
 export const earthgym: Project = {
@@ -174,13 +174,13 @@ export const earthgym: Project = {
     'Each environment is a verifiers taskset with an Inspect task beside it, and both score through one contract module. Code computes every reward: forecast skill over persistence and climatology, an exact answer, or an exact match.',
   bullets: [
     'In era5-forecast-v1 the model forecasts ERA5 pressure or temperature from one grid cell’s history. In ibtracs-storm-v1 it computes a storm’s accumulated cyclone energy or peak category from the track, and in heat-basis-v1 it counts a heat policy’s trigger days from station data. The fourth, climaqa-v1, asks ClimaQA multiple-choice and cloze questions, with the leaked items taken out.',
-    'The forecast grader reproduces WeatherBench 2’s published IFS HRES scores for mean sea level pressure, the cyclone grader NOAA NCEI’s North Atlantic figures, and the heat grader NWS Phoenix’s counts.',
-    'The ClimaQA audit found validated Gold test questions word for word in Silver, the set the paper fine-tunes on. Only exact matches count, so the figure is a lower bound.',
+    'The scoring code reproduces all 18 of WeatherBench 2’s published IFS HRES scores for two variables at three lead times. The code behind the cyclone answers reproduces NOAA NCEI’s North Atlantic figures, and the heat code NWS Phoenix’s counts at one insured site, Sky Harbor.',
+    'The ClimaQA audit found Gold test questions word for word in Silver, the set the paper fine-tunes on. Only exact matches count, so the figure is a lower bound.',
     'A small GRPO run of Qwen3.5-2B on the ClimaQA multiple-choice items showed no measurable transfer: held-out reward went from 0.750 to 0.774, which is not significant (two-sided sign test, p 0.541).',
   ],
   metrics: [
-    { label: 'validated ClimaQA Gold test questions found word for word in Silver, the set the paper fine-tunes on', value: '43', note: 'exact matches, so a lower bound', verifiedAt: '2026-11-18', source: `${EG}/blob/main/reports/climaqa/SUMMARY.md`, evidence: 'audit report' },
-    { label: 'difference between its forecast grader and WeatherBench 2’s published IFS HRES MSLP 72 h RMSE', value: '3.2e-8 Pa', verifiedAt: '2026-11-18', source: `${EG}/blob/main/reports/era5/2026-10-30-wb2-reproduction.md`, evidence: 'reproduction report' },
+    { label: 'ClimaQA Gold test questions found word for word in Silver, the set the paper fine-tunes on', value: '43', note: 'exact matches, so a lower bound', verifiedAt: '2026-11-18', source: `${EG}/blob/main/reports/climaqa/SUMMARY.md`, evidence: 'audit report' },
+    { label: 'difference between its scoring code and WeatherBench 2’s published IFS HRES MSLP 72 h RMSE', value: '3.2e-8 Pa', verifiedAt: '2026-11-18', source: `${EG}/blob/main/reports/era5/2026-10-30-wb2-reproduction.md`, evidence: 'reproduction report' },
     { label: 'task sets: era5-forecast-v1, ibtracs-storm-v1, heat-basis-v1 and climaqa-v1', value: '4', note: '648, 300, 300 and 350 items', verifiedAt: '2026-11-18', source: `${EG}#readme`, evidence: 'README' },
   ],
   stack: ['Python', 'Inspect AI', 'verifiers', 'TRL', 'ERA5', 'IBTrACS', 'GHCN-Daily'],
@@ -347,13 +347,13 @@ export const stations: Station[] = [
     name: 'Earthgym',
     // At most about 30 characters: the banner keeps the label on one line, and 320px fits no more.
     domain: 'RL environments · climate',
-    summary: 'Weather and climate tasks for training and testing AI models, with rewards a program can check. The forecast, cyclone and heat graders reproduce published numbers before they score anything.',
+    summary: 'Weather and climate tasks for training and testing AI models, with rewards a program can check. The code behind the forecast, cyclone and heat tasks reproduces published numbers.',
     repo: EG,
     // README, "Not finished": the author's own review of the decision records and hand checks is still open.
     status: { label: 'in progress', kind: 'plain' },
     metrics: [
       { label: 'ClimaQA Gold test questions found word for word in Silver', value: '43', verifiedAt: '2026-11-18', source: `${EG}/blob/main/reports/climaqa/SUMMARY.md`, evidence: 'audit report' },
-      { label: 'grader gap to WeatherBench 2’s IFS HRES MSLP 72 h RMSE', value: '3.2e-8 Pa', verifiedAt: '2026-11-18', source: `${EG}/blob/main/reports/era5/2026-10-30-wb2-reproduction.md`, evidence: 'reproduction report' },
+      { label: 'gap to WeatherBench 2’s IFS HRES MSLP 72 h RMSE', value: '3.2e-8 Pa', verifiedAt: '2026-11-18', source: `${EG}/blob/main/reports/era5/2026-10-30-wb2-reproduction.md`, evidence: 'reproduction report' },
     ],
     stack: ['Python', 'Inspect AI', 'verifiers', 'ERA5'],
     links: [repoLink(EG)],

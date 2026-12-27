@@ -275,7 +275,7 @@ const egCase: CaseStudy = {
     text: [need(earthgym.bullets[1], 'earthgym graders bullet'), need(earthgym.bullets[2], 'earthgym ClimaQA bullet')],
     artifacts: [
       { label: 'WeatherBench 2 reproduction', url: metric(earthgym.metrics, 'difference between').source },
-      { label: 'ClimaQA audit', url: metric(earthgym.metrics, 'validated ClimaQA').source },
+      { label: 'ClimaQA audit', url: metric(earthgym.metrics, 'ClimaQA Gold').source },
     ],
   },
   changes: [
